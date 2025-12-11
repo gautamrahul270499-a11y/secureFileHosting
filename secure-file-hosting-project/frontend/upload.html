@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}File Upload{% endblock %}
+{% block content %}
+        <h2>⬆️ File Upload</h2>
+        <p>Supported formats: **.pdf** and **.mp4**. Maximum file size: **20 MB**[cite: 27].</p>
+        <form id="uploadForm" class="upload-form">
+            <label for="file"><b>Select File</b></label>
+            <input type="file" name="file" id="file" required>
+
+            <label for="privacy"><b>Privacy Setting</b></label>
+            <select name="privacy" id="privacy" required>
+                <option value="private">Private (Shareable Link Only)</option>
+                <option value="public">Public (Visible to All Users)</option>
+            </select>
+            
+            <button type="submit">Upload File</button>
+        </form>
+    {% endblock %}

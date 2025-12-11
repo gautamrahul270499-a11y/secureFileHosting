@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Secure File Hosting{% endblock %}</title>
+    <link rel="stylesheet" href="frontend/styles/style.css">
+</head>
+<body>
+    <header>
+        <h1>Secure File Hosting</h1>
+        <nav class="main-nav">
+            <a href="/downloads">Downloads (Public Files)</a>
+            {% if session.get('user_id') %}
+                <!-- User logged in -->
+                <a href="/myfiles">My Files</a>
+                <a href="/upload">Upload</a>
+                <a href="#" id="logoutButton">Logout</a>
+            {% else %}
+                <!-- User not logged in -->
+                <a href="/register">Register</a>
+                <a href="/login">Login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script src="frontend/js/app.js"></script>
+</body>
+</html>
